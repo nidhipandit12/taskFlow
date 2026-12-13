@@ -75,26 +75,30 @@ TaskFlow/
 
 ## Installation and Setup
 
-### 1. Clone Repository
+### Clone Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/nidhipandit12/taskFlow.git
 cd TaskFlow
 ```
-
-### 2. Backend Setup
-
-```bash
-cd server
-npm install
-```
-
 Create a `.env` file inside the server folder:
-
+remove PORT if using docker  
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
+```
+### Docker Setup
+
+```bash
+docker compose up -d
+```
+### From Source
+#### 1. Backend Setup
+
+```bash
+cd server
+npm install
 ```
 
 Start backend:
@@ -103,7 +107,7 @@ Start backend:
 npm run dev
 ```
 
-### 3. Frontend Setup
+#### 2. Frontend Setup
 
 Open another terminal:
 
