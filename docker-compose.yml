@@ -5,9 +5,11 @@ services:
     restart: unless-stopped
     ports:
       - "27017:27017"
+    env_file:
+      - ./server/.env
     environment:
-      MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: secretpassword
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
     volumes:
       - taskflow-mongo-data:/data/db
     networks:
